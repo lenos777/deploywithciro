@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 155 60% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 155 60% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 60% 15%;
+
+    --primary: 43 87% 65%;
+    --primary-foreground: 155 60% 15%;
+
+    --secondary: 155 40% 96%;
+    --secondary-foreground: 155 60% 15%;
+
+    --muted: 155 40% 96%;
+    --muted-foreground: 155 30% 40%;
+
+    --accent: 43 87% 65%;
+    --accent-foreground: 155 60% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 155 25% 88%;
+    --input: 155 25% 88%;
+    --ring: 43 87% 65%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 27% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 27% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 27% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 200 84% 50%;
+    --primary-foreground: 220 27% 8%;
+
+    --secondary: 220 27% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 27% 16%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 220 27% 16%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 27% 16%;
+    --input: 220 27% 16%;
+    --ring: 200 84% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Smooth animatsion yaltiroq effektlar */
+@layer components {
+
+  /* Yashil ranglar uchun smooth animatsion */
+  .smooth-green-text {
+    background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7, #a7f3d0, #d1fae5, #10b981);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: smoothShimmer 3s ease-in-out infinite;
+  }
+  .transformong {
+    transform: translateX(100px);
+  }
+  .nimadirr {
+    background: linear-gradient(90deg, #10b981, #34d399, #10b981)
+  }
+.bak {
+  background: linear-gradient(90deg, #10b981, #34d399, #10b981);
+  margin-bottom: 20px;
+}
+  .smooth-green-bg {
+    background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7, #a7f3d0, #d1fae5, #10b981);
+    background-size: 300% 100%;
+  }
+
+  .smooth-green-border {
+    border-color: #10b981;
+    animation: smoothBorderGlow 3s ease-in-out infinite;
+  }
+
+  /* Button uchun smooth animatsion */
+  .smooth-button {
+    background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7, #a7f3d0, #10b981);
+    background-size: 300% 100%;
+    animation: smoothShimmer 4s ease-in-out infinite;
+    transition: all 0.3s ease;
+  }
+
+  .smooth-button:hover {
+    background: linear-gradient(90deg, #34d399, #10b981, #34d399);
+    background-size: 300% 100%;
+    animation: smoothShimmer 2s ease-in-out infinite;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+  }
+
+  /* Progress bar uchun smooth animatsion */
+  .smooth-progress {
+    background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7, #a7f3d0, #d1fae5, #10b981);
+    background-size: 300% 100%;
+    animation: smoothShimmer 3s ease-in-out infinite;
+  }
+
+  /* Glow effekt */
+  .smooth-glow {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    animation: smoothGlow 3s ease-in-out infinite;
+  }
+
+  .smooth-glow:hover {
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  }
+
+  .dark-card {
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.18) 0%, rgba(31,41,55,0.95) 70%, rgba(17,24,39,1) 100%) !important;
+    box-shadow: 0 4px 32px 0 rgba(16,185,129,0.10), 0 1.5px 8px 0 rgba(0,0,0,0.10);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .dark-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.22) 0%, transparent 70%);
+    opacity: 0.7;
+    z-index: 0;
+  }
+  .dark-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .dark-card:hover {
+    box-shadow: 0 8px 40px 0 rgba(16,185,129,0.18), 0 3px 16px 0 rgba(0,0,0,0.18);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .stats-card {
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.13) 0%, rgba(31,41,55,0.92) 70%, rgba(17,24,39,1) 100%) !important;
+    box-shadow: 0 4px 32px 0 rgba(16,185,129,0.08), 0 1.5px 8px 0 rgba(0,0,0,0.08);
+    border: 1px solid rgba(16,185,129,0.18);
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.18) 0%, transparent 70%);
+    opacity: 0.6;
+    z-index: 0;
+  }
+  .stats-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .stats-card:hover {
+    box-shadow: 0 8px 40px 0 rgba(16,185,129,0.13), 0 3px 16px 0 rgba(0,0,0,0.13);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .student-content {
+    width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.18) 0%, rgba(31,41,55,0.95) 70%, rgba(17,24,39,1) 100%) !important;
+    box-shadow: 0 4px 32px 0 rgba(16,185,129,0.10), 0 1.5px 8px 0 rgba(0,0,0,0.10);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .student-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.22) 0%, transparent 70%);
+    opacity: 0.7;
+    z-index: 0;
+  }
+  .student-content > * {
+    position: relative;
+    z-index: 1;
+  }
+  .student-content:hover {
+    box-shadow: 0 8px 40px 0 rgba(16,185,129,0.18), 0 3px 16px 0 rgba(0,0,0,0.18);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .student-content::after {
+    content: "";
+    position: absolute;
+    inset: -200px;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, rgba(16,185,129,0.13) 0%, rgba(16,185,129,0.06) 45%, rgba(17,24,39,0.0) 100%);
+    filter: blur(40px);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .students-section-bg {
+    background: linear-gradient(120deg, #0f172a 60%, #10b981 120%);
+    background-size: 200% 200%;
+    animation: studentsSectionGradient 8s ease-in-out infinite alternate;
+  }
+  @keyframes studentsSectionGradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+}
+
+/* Animatsiya keyframes */
+@keyframes smoothShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes smoothBorderGlow {
+  0%, 100% { border-color: #10b981; }
+  50% { border-color: #34d399; }
+}
+
+@keyframes smoothGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.5); }
+}
+
+@media (min-width: 200px) and (max-width: 1200px) {
+  /* Bu yerga o'zgartirmoqchi bo'lgan stil(lar)ni yozing */
+  .hero-photo { 
+    /* transform: translateX(40%);
+    transform: translateY(20%); */
+    transform: translate(20%, 20%);
+  }
+}
+
+/* Mobil (max-width: 640px) */
+@media (max-width: 840px) {
+  /* Bu yerga faqat mobil uchun o'zgarishlar yozing */
+  .heading-hero {
+    font-size: 25px;
+  }
+  .hero-card {
+    transform: translateX(-10%);
+  }
+}
+@media (max-widht: 400px){
+  .container-hero {
+    height: 70vh !important;
+  }
+}
+
+/* Planshet (min-width: 641px) va (max-width: 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Planshet uchun o'zgarishlar */
+
+/* Katta ekran (desktop) (min-width: 1025px) */
+@media (min-width: 1025px) {
+  /* Desktop uchun o'zgarishlar */
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin 25s linear infinite;
+}
+
+  .hero-img-glow {
+    position: absolute;
+    inset: -18% -12% -18% -12%;
+    z-index: 0;
+    border-radius: 3rem;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 60% 40%, rgba(16,185,129,0.10) 0%, rgba(16,185,129,0.06) 35%, rgba(17,24,39,0.0) 85%);
+    filter: blur(4px);
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }

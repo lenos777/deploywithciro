@@ -564,7 +564,7 @@ export default function Index() {
                       <div className="aspect-video bg-gray-900 flex items-center justify-center">
                         <video controls width="100%">
                           <source
-                            src="public/assets/video.mp4"
+                            src="http://javohirhakimov.uz/assets/video.mp4"
                             type="video/mp4"
                           />
                           Your browser does not support the video tag.

@@ -6,6 +6,7 @@ import { Disciple } from "./models/Disciple";
 import multer from "multer";
 import path from "path";
 import 'dotenv/config';
+import { MulterRequest } from "./types";
 
 export function createServer() {
   const app = express();
@@ -36,7 +37,7 @@ export function createServer() {
   // Barcha shogirdlarni olish (GET /api/disciples)
   app.get("/api/disciples", async (req, res) => {
     try {
-      const disciples = await Disciple.find();
+      const disciples = await Disciple.find({});
       res.json({ disciples });
     } catch (err) {
       res.status(500).json({ error: "Failed to fetch disciples", details: err });
@@ -99,9 +100,8 @@ export function createServer() {
   const upload = multer({ storage });
 
   // Image upload endpoint (local)
-  app.post("/api/upload", upload.single("image"), (req, res) => {
+  app.post("/api/upload", upload.single("image"), (req: MulterRequest, res) => {
     if (!req.file) return res.status(400).json({ error: "No file uploaded" });
-    // Return the URL to access the uploaded file
     const fileUrl = `/uploads/${req.file.filename}`;
     res.json({ url: fileUrl });
   });

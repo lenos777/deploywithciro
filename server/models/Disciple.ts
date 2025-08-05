@@ -1,7 +1,14 @@
-import mongoose from "mongoose";
-const { Schema, model, models } = mongoose;
+import mongoose, { Document, Model, Schema } from "mongoose";
 
-const DiscipleSchema = new Schema({
+export interface IDisciple extends Document {
+  fullName?: string;
+  about?: string;
+  img?: string;
+  yutuq?: { sana?: string; yutuq?: string }[];
+  skills?: number[];
+}
+
+const DiscipleSchema = new Schema<IDisciple>({
   fullName: String,
   about: String,
   img: String,
@@ -14,4 +21,4 @@ const DiscipleSchema = new Schema({
   skills: [Number],
 });
 
-export const Disciple = models.Disciple || model("Disciple", DiscipleSchema); 
+export const Disciple: Model<IDisciple> = mongoose.models.Disciple || mongoose.model<IDisciple>("Disciple", DiscipleSchema);

@@ -3,6 +3,7 @@ import mongoose, { Document, Model, Schema } from "mongoose";
 export interface IDisciple extends Document {
   fullName?: string;
   about?: string;
+
   img?: string;
   yutuq?: { sana?: string; yutuq?: string }[];
   skills?: number[];

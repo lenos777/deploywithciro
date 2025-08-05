@@ -5,8 +5,12 @@ import mongoose from "mongoose";
 import { Disciple } from "./models/Disciple";
 import multer from "multer";
 import path from "path";
+import { fileURLToPath } from 'url';
 import 'dotenv/config';
 import { MulterRequest } from "./types";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export function createServer() {
   const app = express();
